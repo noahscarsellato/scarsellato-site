@@ -46,19 +46,19 @@ input,textarea{width:100%;padding:13px 14px;border:1px solid var(--ll);border-ra
 </style>
 </head>
 <body>
-<header class="wrap bar"><a class="brand" href="/?lang=fr">Scarsellato</a><span class="idx ag">[ <b>Essai privé</b> · <span id="agb"></span> ]</span></header>
+<header class="wrap bar"><a class="brand" href="/?lang=fr">Scarsellato</a><span class="idx ag">[ <b id="kind">Essai privé</b> · <span id="agb"></span> ]</span></header>
 
 <main id="app" hidden>
-<section class="wrap hero"><span class="idx">[ <b>01</b> · Vos annonces, en vrai ]</span>
+<section class="wrap hero"><span class="idx">[ <b>01</b> · <span id="k1">Vos annonces, en vrai</span> ]</span>
 <h1><span id="agh"></span>, <i>chaque demande reçoit sa réponse.</i></h1>
-<p class="lede">Ce sont <b>vos annonces</b>, lues sur votre site<span id="rent"></span>. Choisissez-en une, écrivez comme un candidat locataire ou acheteur, et regardez la réponse arriver. C'est un essai : <b>rien n'est envoyé à personne</b>, la réponse s'affiche seulement ici. Les créneaux sont des exemples ; en vrai, ce sont vos horaires de visite et votre agenda.</p></section>
-<section class="wrap grid"><div class="col"><span class="idx">[ <b>02</b> · Vos annonces ]</span><div class="lst" id="lst"></div></div>
+<p class="lede" id="l1">Ce sont <b>vos annonces</b>, lues sur votre site<span id="rent"></span>. Choisissez-en une, écrivez comme un candidat locataire ou acheteur, et regardez la réponse arriver. C'est un essai : <b>rien n'est envoyé à personne</b>, la réponse s'affiche seulement ici. Les créneaux sont des exemples ; en vrai, ce sont vos horaires de visite et votre agenda.</p></section>
+<section class="wrap grid"><div class="col"><span class="idx">[ <b>02</b> · <span id="k2">Vos annonces</span> ]</span><div class="lst" id="lst"></div></div>
 <div class="desk"><span class="idx">[ <b>03</b> · La demande ]</span><h2 id="cur">Votre demande</h2><label for="name">Nom du candidat</label><input id="name" value="Julie Lambert">
 <label for="msg">Message</label><textarea id="msg"></textarea><button class="btn" id="go"><span class="d"></span><span id="gol">Envoyer la demande</span></button>
 <div class="thread" id="th"></div></div></section>
 <section class="more"><div class="wrap"><span class="idx">[ <b>04</b> · Pour aller plus loin ]</span>
-<h3>Le brancher sur vos <i>vraies demandes.</i></h3>
-<p class="lede">Immoweb, votre site, votre boîte mail : répondez simplement à notre email. La première semaine, vous validez chaque réponse avant qu'elle parte. Et si vous voulez voir le reste de l'atelier, voici ce que nous faisons aussi.</p>
+<h3 id="h3">Le brancher sur vos <i>vraies demandes.</i></h3>
+<p class="lede" id="l2">Immoweb, votre site, votre boîte mail : répondez simplement à notre email. La première semaine, vous validez chaque réponse avant qu'elle parte. Et si vous voulez voir le reste de l'atelier, voici ce que nous faisons aussi.</p>
 <div class="crafts">
 <a class="craft" href="/reponse-relance/?lang=fr"><span class="idx">[ <b>01</b> ]</span><span class="t">Réponse &amp; Relance</span><p>Chaque demande reçoit une vraie réponse en quelques minutes, puis une relance jusqu'au oui ou au non.</p><span class="go">Voir →</span></a>
 <a class="craft" href="/automatisations/?lang=fr"><span class="idx">[ <b>02</b> ]</span><span class="t">Automatisations</span><p>Les tâches qui reviennent chaque semaine, faites sans vous : dossiers, rappels, rapports.</p><span class="go">Voir →</span></a>
@@ -67,7 +67,7 @@ input,textarea{width:100%;padding:13px 14px;border:1px solid var(--ll);border-ra
 </div></div></section>
 </main>
 
-<section class="wrap gone" id="gone" hidden><span class="idx">[ <b>Essai privé</b> ]</span><h1 id="gonet">Chargement…</h1><p class="lede" id="goned"></p></section>
+<section class="wrap gone" id="gone" hidden><span class="idx">[ <b id="gonek">Essai privé</b> ]</span><h1 id="gonet">Chargement…</h1><p class="lede" id="goned"></p></section>
 
 <footer class="wrap foot"><a href="/?lang=fr">scarsellato.com</a><span>Luxembourg &amp; Grande Région · FR · DE · EN</span><a href="mailto:noah@scarsellato.com">noah@scarsellato.com</a></footer>
 
@@ -78,6 +78,13 @@ input,textarea{width:100%;padding:13px 14px;border:1px solid var(--ll);border-ra
   var h = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var a = new URLSearchParams(location.search).get('a') || '';
   var dot = a.lastIndexOf('.'), P = a.slice(0, dot).toLowerCase(), K = a.slice(dot + 1);
+  var DEMO = P === 'demo';
+  if (DEMO) { // 2026-12-02: generic demo for partners (fictional agency), same workflow, text adapted
+    document.title = 'Démo · Scarsellato'; $('kind').textContent = 'Démo'; $('gonek').textContent = 'Démo'; $('k1').textContent = 'La démo, en vrai'; $('k2').textContent = 'Les annonces';
+    $('l1').innerHTML = '<b>Agence et biens fictifs.</b> Choisissez une annonce, écrivez comme un candidat locataire ou acheteur, et regardez la réponse arriver. C\'est une démo : <b>rien n\'est envoyé à personne</b>, la réponse s\'affiche seulement ici. Les créneaux sont des exemples ; en vrai, ce sont les horaires de visite et l\'agenda de l\'agence.<span id="rent" hidden></span>';
+    $('h3').innerHTML = 'Le brancher sur de <i>vraies demandes.</i>';
+    $('l2').textContent = 'Site, portails, boîte mail : nous nous occupons de la mise en place. La première semaine, l\'agence valide chaque réponse avant qu\'elle parte. Et si vous voulez voir le reste de l\'atelier, voici ce que nous faisons aussi.';
+  }
   function gone(t, d) { $('gone').hidden = false; $('gonet').innerHTML = t; $('goned').textContent = d || ''; }
   if (dot < 1 || !K) { gone('Ce lien d\'essai <i>n\'est pas complet.</i>', 'Vérifiez qu\'il a été copié en entier depuis notre email, ou répondez-nous : nous vous le renvoyons.'); return; }
   $('gone').hidden = false;
@@ -90,7 +97,7 @@ input,textarea{width:100%;padding:13px 14px;border:1px solid var(--ll);border-ra
     .then(function (d) {
       if (!d || !d.listings || !d.listings.length) throw new Error('empty');
       L = d.listings;
-      document.title = 'Essai privé · ' + d.agency_name + ' · Scarsellato';
+      document.title = (DEMO ? 'Démo · ' : 'Essai privé · ') + d.agency_name + ' · Scarsellato';
       $('agb').textContent = d.agency_name; $('agh').textContent = d.agency_name;
       $('rent').textContent = d.rentals ? ' (dont ' + d.rentals + ' en location)' : '';
       $('lst').innerHTML = L.map(function (x, i) { return '<button class="it" data-i="' + i + '"><span class="n">' + (i < 9 ? '0' : '') + (i + 1) + ' · ' + (x.deal === 'location' ? 'Location' : 'Vente') + '</span><span class="t">' + h(x.title) + '</span><span class="pr">' + h(x.price || '') + (x.status && x.status.toLowerCase() !== 'disponible' ? ' · ' + h(x.status) : '') + '</span></button>'; }).join('');
@@ -98,7 +105,7 @@ input,textarea{width:100%;padding:13px 14px;border:1px solid var(--ll);border-ra
       pick(0);
       $('gone').hidden = true; $('app').hidden = false;
     })
-    .catch(function () { gone('Cet essai <i>n\'est plus disponible.</i>', 'Le lien a peut-être expiré. Répondez simplement à notre email : nous le remettons en place sur vos annonces du jour.'); });
+    .catch(function () { gone((DEMO ? 'Cette démo' : 'Cet essai') + ' <i>n\'est plus disponible.</i>', DEMO ? 'Le lien a peut-être expiré. Écrivez-nous : noah@scarsellato.com.' : 'Le lien a peut-être expiré. Répondez simplement à notre email : nous le remettons en place sur vos annonces du jour.'); });
 
   function pick(i) {
     sel = L[i];
@@ -122,7 +129,7 @@ input,textarea{width:100%;padding:13px 14px;border:1px solid var(--ll);border-ra
         if (x.financing) f.push('revenus / financement : ' + h(x.financing));
         if (x.budget) f.push('budget : ' + h(x.budget));
         if (j.booked) { var bk = typeof j.booked === 'string' ? j.booked : (j.booked.label || j.booked.key || 'oui'), m = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(bk); f.push('visite réservée : ' + h(m ? m[3] + '/' + m[2] + ' à ' + m[4] + 'h' + m[5] + ' (dans votre agenda, invitation .ics au candidat)' : bk)); }
-        if (f.length) { var fd = document.createElement('div'); fd.className = 'file'; fd.innerHTML = '<b>De votre côté</b><br>' + f.join('<br>'); d.appendChild(fd); }
+        if (f.length) { var fd = document.createElement('div'); fd.className = 'file'; fd.innerHTML = '<b>' + (DEMO ? 'Côté agence' : 'De votre côté') + '</b><br>' + f.join('<br>'); d.appendChild(fd); }
         $('msg').value = ''; $('gol').textContent = 'Répondre comme le candidat';
       })
       .catch(function () { add('ag', 'Erreur réseau, réessayez.'); $('gol').textContent = 'Envoyer la demande'; })
